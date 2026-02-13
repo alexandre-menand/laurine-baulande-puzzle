@@ -20,21 +20,21 @@ export type Database = {
           email: string
           firstname: string
           id: number
-          name: string
+          lastname: string
         }
         Insert: {
           created_at?: string
           email: string
           firstname: string
           id?: number
-          name: string
+          lastname: string
         }
         Update: {
           created_at?: string
           email?: string
           firstname?: string
           id?: number
-          name?: string
+          lastname?: string
         }
         Relationships: []
       }
