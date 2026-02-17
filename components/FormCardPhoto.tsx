@@ -1,20 +1,22 @@
 "use client";
 
-import * as React from "react";
 import { CircleCheck } from "lucide-react";
+import type * as React from "react";
 
 interface FormCardPhotoProps extends React.ComponentProps<"input"> {
   photo: string;
+  title: string;
   isSelected: boolean;
 }
 export default function FormCardPhoto({
   photo,
+  title,
   isSelected,
   ...props
 }: FormCardPhotoProps) {
   return (
     <div
-      className=" relative  group w-full h-full bg-gray-100 data-[selected=true]:border-blue-400 border-4 border-transparent hover:border-gray-200 rounded-2xl overflow-hidden"
+      className=" relative flex-col justify-between  group w-full flex h-full bg-orange-50 data-[selected=true]:border-lolo border-4 border-transparent hover:border-gray-200 rounded-2xl overflow-hidden"
       data-selected={isSelected}
     >
       <input
@@ -22,11 +24,18 @@ export default function FormCardPhoto({
         className="w-full cursor-pointer h-full absolute top-0 left-0 right-0 bottom-0 opacity-0"
         {...props}
       />
-      <img src={photo} alt="" className="" />
+      <div>
+        <img src={photo} alt="" className="" />
+      </div>
+
       <CircleCheck
-        className="stroke-blue-500 fill-blue-100 absolute top-4 left-4 group-data-[selected=false]:hidden "
+        className="stroke-lolo fill-lolo-2 absolute top-4 left-4 group-data-[selected=false]:hidden "
         size={30}
       />
+
+      <h2 className="text-center p-4 text-sm font-semibold uppercase">
+        {title}
+      </h2>
     </div>
   );
 }

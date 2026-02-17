@@ -9,6 +9,14 @@ export default async function Home() {
   return (
     <main>
       <div>
+        <div className="flex justify-center py-10">
+          <img
+            src="./logo-illustration-orange.svg"
+            alt="Laurine Baulande"
+            className="w-30"
+          />
+        </div>
+
         <FormPhoto images={images} />
       </div>
     </main>

@@ -8,8 +8,6 @@ export interface PostNewsletterAction {
   sending?: boolean;
   errorServeur?: string;
   errorZod?: {
-    firstname: string[] | undefined;
-    lastname: string[] | undefined;
     email: string[] | undefined;
   };
 }
@@ -18,10 +16,10 @@ export async function postNewsletterAction(
   init: PostNewsletterAction,
   formData: FormData,
 ): Promise<PostNewsletterAction> {
+  console.log(formData.get("rgpd"));
   const validatedFields = customerSchema.safeParse({
-    firstname: formData.get("firstname"),
-    lastname: formData.get("lastname"),
     email: formData.get("email"),
+    rgpd: formData.get("rgpd") === "on" ? true : false,
   });
 
   // Error on fields
@@ -30,8 +28,6 @@ export async function postNewsletterAction(
 
     return {
       errorZod: {
-        firstname: errorMessage.fieldErrors.firstname,
-        lastname: errorMessage.fieldErrors.lastname,
         email: errorMessage.fieldErrors.email,
       },
     };
@@ -41,8 +37,6 @@ export async function postNewsletterAction(
 
   const { data, error } = await supabase.from("customer").insert({
     email: validatedFields.data.email,
-    firstname: validatedFields.data.firstname,
-    lastname: validatedFields.data.lastname,
   });
 
   // Error data

@@ -18,23 +18,17 @@ export type Database = {
         Row: {
           created_at: string
           email: string
-          firstname: string
           id: number
-          lastname: string
         }
         Insert: {
           created_at?: string
           email: string
-          firstname: string
           id?: number
-          lastname: string
         }
         Update: {
           created_at?: string
           email?: string
-          firstname?: string
           id?: number
-          lastname?: string
         }
         Relationships: []
       }

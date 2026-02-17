@@ -7,6 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --font-fraunces: "Fraunces Variable", serif;
+  --color-lolo: #e95b4f;
+  --color-lolo-2: #ffe4e2;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
